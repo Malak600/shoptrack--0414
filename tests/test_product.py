@@ -12,7 +12,17 @@ def make_product(stock=10, reorder_level=5):
 
 
 def test_home_page_loads(client):
-    assert client.get("/").status_code == 200
+    """The owner is sent from the home page to the dashboard."""
+    response = client.get("/", follow_redirects=True)
+    assert response.status_code == 200
+    assert b"Dashboard" in response.data
+
+
+def test_home_page_needs_sign_in(anon_client):
+    """Nobody sees the product list without signing in."""
+    response = anon_client.get("/")
+    assert response.status_code == 302
+    assert "/auth/" in response.headers["Location"]
 
 
 def test_sale_reduces_stock(app):
