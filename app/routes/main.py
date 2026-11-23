@@ -1,12 +1,12 @@
-"""Main pages."""
-from flask import Blueprint, render_template
-
-from app.models.product import Product
+"""Home page: sends each user to the right starting page."""
+from flask import Blueprint, g, redirect, url_for
 
 bp = Blueprint("main", __name__)
 
 
 @bp.route("/")
 def index():
-    products = Product.query.order_by(Product.name).all()
-    return render_template("index.html", products=products)
+    """Not signed in: go to sign-in. Owner: dashboard. Staff: sales."""
+    if g.user is None:
+        return redirect(url_for("auth.login"))
+    return redirect(url_for("dashboard.index" if g.user.is_owner else "sales.index"))
