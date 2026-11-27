@@ -66,7 +66,8 @@ shoptrack--0414/
 │   ├── services/        sale, report (dashboard) and import/export logic
 │   ├── routes/          products, sales, dashboard, data (import/export)
 │   └── templates/       HTML pages
-├── tests/               pytest tests (32)
+├── docs/                test report
+├── tests/               pytest tests (33)
 ├── proposal/            proposal files saved from the Proposal Workbench
 ├── requirements.txt
 └── run.py
@@ -91,7 +92,7 @@ shoptrack--0414/
 - **Decorators:** `login_required` and `owner_required` in `app/auth.py`
 - **Generators:** `iter_rows` reads an imported CSV one row at a time
 - **File I/O:** CSV import, CSV export of sales, JSON-LD export of products
-- **Unit testing:** 32 pytest tests
+- **Unit testing:** 33 pytest tests (see `docs/test_report.md`)
 
 ## Getting started
 
@@ -101,7 +102,7 @@ cd shoptrack--0414
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-pytest                          # 32 tests should pass
+pytest                          # 33 tests should pass
 python run.py                   # then open http://127.0.0.1:5000/auth/login
 ```
 
@@ -133,8 +134,8 @@ Tea 500g,18.5,30,5
 | 2026-10-24 | Proposal handed in, repository created, shop owner interviewed by WhatsApp | ✅ Done |
 | 2026-11-14 | Product and stock module with database and tests | ✅ Done (17 Nov) |
 | 2026-11-28 | Sales recording and CSV import with validation | ✅ Done (20 Nov) |
-| 2026-12-12 | Dashboard with charts and alerts; test report | Dashboard ✅ · test report pending |
-| 2026-12-19 | Release v1.0, online trial with the shop owner, final submission | Pending |
+| 2026-12-12 | Dashboard with charts and alerts; test report | ✅ Done (dashboard 17 Nov, test report 27 Nov) |
+| 2026-12-10 | Release v1.0, online trial with the shop owner, final submission | Pending |
 
 ## How we work
 
