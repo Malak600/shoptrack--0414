@@ -33,7 +33,7 @@ SEN0414 Advanced Programming · 2026-2027 Fall · Proposal · Method: BRSF softw
 
 ### Work log
 
-11 entries; chain intact; head fingerprint 7d0583fb0970ee05f7ab0597a370a21994251e79597dae616946ca11a68e723d.
+13 entries; chain intact; head fingerprint 25e25f372dec308a755e1e59b0190a494e48a7c4253f87d07b3034b09f736af8.
 
 | No. | Time (UTC) | Member | Process | Hours | What | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,6 +48,8 @@ SEN0414 Advanced Programming · 2026-2027 Fall · Proposal · Method: BRSF softw
 | 9 | 2026-11-17 16:49 | Malak Alfakavi | Implementation | 1 | Added the dashboard with weekly sales total, daily chart, top products and low-stock alerts | Added the dashboard with weekly sales total, daily chart, top products and low-stock alerts |
 | 10 | 2026-11-17 17:25 | Malak Alfakavi | Implementation | 2 | Added sign-in with owner and staff roles, password hashing and permission tests | https://github.com/Malak600/shoptrack--0414/commits/main |
 | 11 | 2026-11-20 12:16 | Raghd Alfakavi | Implementation | 2 | Added CSV import with SHACL validation, line-level error report and JSON-LD export of products | https://github.com/Malak600/shoptrack--0414/commits/main |
+| 12 | 2026-11-23 15:39 | Malak Alfakavi | Transition | 1 | Updated the README and deployed ShopTrack to PythonAnywhere, then verified sign-in, products and dashboard online | https://shoptrack.pythonanywhere.com |
+| 13 | 2026-11-27 09:07 | Raghd Alfakavi | Verification | 1 | Ran the full test suite with coverage and wrote the test report mapping all planned test cases | https://github.com/Malak600/shoptrack--0414/blob/main/docs/test_report.md |
 
 ## 1. Mission
 
