@@ -139,7 +139,7 @@ Each user story in the proposal has one planned test case. All eight are automat
 
 1. **Sales CSV export has no automated test.** It was checked by hand (the file downloads with the header `Sale ID, Date, Note, Total Amount ($)` and one row per sale). A test should be added before release v1.0.
 2. Error branches of the import page (no file, non-UTF-8 file) are only checked through the service, not through the page.
-3. **Acceptance with the customer is still to come:** the trial with Hiyam Yassin over a video call on the live site (`shoptrack.pythonanywhere.com`) is planned before 19 December 2026. Her feedback will be added to this report.
+3. **Acceptance with the customer is still to come:** the trial with Hiyam Yassin over a video call on the live site (`shoptrack.pythonanywhere.com`) is planned before 10 December 2026. Her feedback will be added to this report.
 
 ## 8. Conclusion
 
