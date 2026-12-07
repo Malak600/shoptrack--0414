@@ -47,7 +47,8 @@ a:hover { color: var(--ink); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .brand-name { font-weight: 700; font-size: 1.1rem; line-height: 1.1; }
 .brand-sub { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; }
-.nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; }
+.nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
 .nav a {
   padding: 8px 12px; border-radius: 999px; text-decoration: none;
   color: var(--muted); font-weight: 500; white-space: nowrap;
@@ -159,11 +160,13 @@ ol.steps li + li { margin-top: 6px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* Phones: the menu gets its own row under the shop name. */
-@media (max-width: 700px) {
+/* Narrow screens: the menu gets its own row under the shop name. */
+@media (max-width: 1000px) {
   .topbar-inner { gap: 8px 12px; }
   .brand { flex: 1; }
   .nav { order: 3; flex-basis: 100%; margin: 0 -4px; }
+}
+@media (max-width: 700px) {
   .who { font-size: .85rem; }
   h1 { font-size: 1.45rem; }
   .total { font-size: 2.2rem; }
