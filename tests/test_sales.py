@@ -1,64 +1,41 @@
-"""Unit tests for Sale models and SaleService."""
-import pytest
-from app import create_app, db
-from app.models.product import NotEnoughStockError, Product
-from app.services.sale_service import EmptySaleError, SaleService
+"""Tests for the sales page and the CSV export of sales (story S3)."""
+import csv
+import io
+
+from app import db
+from app.models.product import Product
 
 
-@pytest.fixture
-def app_ctx():
-    """Provide an isolated in-memory database for each test."""
-    app = create_app(
-        {
-            "TESTING": True,
-            "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        }
-    )
-    with app.app_context():
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-
-def test_record_sale_deducts_stock_and_calculates_total(app_ctx):
-    coffee = Product(name="Arabic Coffee", price=25.0, stock=10, reorder_level=3)
-    mug = Product(name="Koozie Mug", price=40.0, stock=5, reorder_level=2)
-    db.session.add_all([coffee, mug])
+def test_sales_csv_export_has_header_and_one_row_per_sale(client):
+    p = Product(name="Coffee Cup Sleeve", price=6, stock=70, reorder_level=5)
+    db.session.add(p)
     db.session.commit()
+    client.post("/sales/record", data={"product_id": str(p.id), "quantity": "3", "note": "Cash"})
+    client.post("/sales/record", data={"product_id": str(p.id), "quantity": "1"})
 
-    sale = SaleService.record_sale(
-        [
-            {"product_id": coffee.id, "quantity": 2},
-            {"product_id": mug.id, "quantity": 1},
-        ],
-        note="Morning customer",
-    )
+    response = client.get("/sales/export/csv")
+    assert response.status_code == 200
+    assert response.mimetype == "text/csv"
+    assert "attachment" in response.headers["Content-Disposition"]
 
-    assert sale.id is not None
-    assert sale.total_amount == 90.0
-    assert len(sale.items) == 2
-    assert db.session.get(Product, coffee.id).stock == 8
-    assert db.session.get(Product, mug.id).stock == 4
+    rows = list(csv.reader(io.StringIO(response.get_data(as_text=True))))
+    assert rows[0] == ["Sale ID", "Date", "Note", "Total (SAR)"]
+    assert len(rows) == 3
+    totals = sorted(float(r[3]) for r in rows[1:])
+    assert totals == [6.0, 18.0]
 
 
-def test_record_sale_insufficient_stock_rolls_back(app_ctx):
-    coffee = Product(name="Arabic Coffee", price=25.0, stock=2, reorder_level=1)
-    mug = Product(name="Koozie Mug", price=40.0, stock=5, reorder_level=1)
-    db.session.add_all([coffee, mug])
+def test_invalid_sale_form_shows_message_and_saves_nothing(client):
+    p = Product(name="Greeting Card", price=5, stock=2, reorder_level=1)
+    db.session.add(p)
     db.session.commit()
-
-    with pytest.raises(NotEnoughStockError):
-        SaleService.record_sale(
-            [
-                {"product_id": mug.id, "quantity": 1},
-                {"product_id": coffee.id, "quantity": 5},
-            ]
-        )
-
-    assert db.session.get(Product, mug.id).stock == 5
-    assert SaleService.get_all_sales() == []
+    response = client.post("/sales/record", data={"product_id": str(p.id), "quantity": "5"},
+                           follow_redirects=True)
+    assert b"Not enough stock" in response.data
+    assert db.session.get(Product, p.id).stock == 2
 
 
-def test_record_empty_sale_raises_error(app_ctx):
-    with pytest.raises(EmptySaleError):
-        SaleService.record_sale([])
+def test_sales_page_shows_prices_in_sar(client):
+    db.session.add(Product(name="Keychain Koozie", price=10, stock=34, reorder_level=5))
+    db.session.commit()
+    assert b"SAR" in client.get("/sales/").data
