@@ -45,7 +45,7 @@ def export_csv():
     response.headers["Content-Type"] = "text/csv"
     
     writer = csv.writer(response.stream)
-    writer.writerow(["Sale ID", "Date", "Note", "Total Amount ($)"])
+    writer.writerow(["Sale ID", "Date", "Note", "Total (SAR)"])
     
     for sale in sales:
         writer.writerow([
