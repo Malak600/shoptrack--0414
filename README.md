@@ -57,6 +57,19 @@ Koozie Corner, Taif, Saudi Arabia. Contact: Hiyam Yassin, owner of the shop.
    CSV validation: RDFLib + pySHACL · Charts: matplotlib
 ```
 
+## Diagrams
+
+All diagrams, with explanations, are in [`docs/diagrams.md`](docs/diagrams.md): use case, architecture, two workflows (recording a sale, importing products), a sequence diagram and a class diagram.
+
+### Use case
+![Use case diagram](docs/diagram_usecase.png)
+
+### Architecture
+![Architecture](docs/diagram_architecture.png)
+
+### Workflow: recording a sale
+![Workflow: recording a sale](docs/diagram_workflow_sale.png)
+
 ## Repository structure
 
 ```
@@ -68,7 +81,7 @@ shoptrack--0414/
 │   ├── services/        sale, report (dashboard) and import/export logic
 │   ├── routes/          products, sales, dashboard, data (import/export)
 │   └── templates/       HTML pages
-├── docs/                test report and user guide for the shop
+├── docs/                test report, user guide and diagrams
 ├── tests/               pytest tests (38)
 ├── proposal/            proposal files saved from the Proposal Workbench
 ├── requirements.txt
