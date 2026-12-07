@@ -21,11 +21,12 @@
 
         <div class="card shadow-sm mb-3">
             <div class="card-body">
-                <p class="mb-2">The file needs these columns: <code>name</code>, <code>price</code>, <code>stock</code>, and optionally <code>reorder_level</code> (default 5).
+                <p class="mb-2">The file needs a product name, a price and a stock quantity, and optionally a reorder level (default 5).
+                   Common column names work: <code>name</code> or <code>Product</code>, <code>price</code> or <code>Price (SAR)</code>, <code>stock</code> or <code>Quantity</code>, <code>reorder_level</code>.
                    In Excel, save the sheet with <em>Save as &gt; CSV UTF-8</em>.</p>
-                <pre class="bg-light border rounded p-2 small mb-3">name,price,stock,reorder_level
-Arabic Coffee 250g,25,40,10
-Tea 500g,18.5,30,5</pre>
+                <pre class="bg-light border rounded p-2 small mb-3">Product,Price (SAR),Quantity
+Classic Can Koozie - Black,12,40
+Insulated Tumbler 20oz,45,14</pre>
                 <form method="POST" enctype="multipart/form-data" class="d-flex gap-2">
                     <input type="file" name="file" accept=".csv,text/csv" class="form-control" required>
                     <button class="btn btn-primary">Import</button>
