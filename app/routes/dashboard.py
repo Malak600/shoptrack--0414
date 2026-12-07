@@ -38,8 +38,8 @@ def chart():
     values = [amount for _, amount in daily]
 
     fig, ax = plt.subplots(figsize=(7, 3), dpi=100)
-    ax.bar(labels, values, color="#2f6f9f")
-    ax.set_ylabel("Sales")
+    ax.bar(labels, values, color="#0d7a78")
+    ax.set_ylabel("Sales (SAR)")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
 
