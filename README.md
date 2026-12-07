@@ -14,6 +14,8 @@ The shop tracks its stock and sales in Excel sheets and a paper notebook that of
 
 ShopTrack is a simple web app that the owner and staff can use from a phone or laptop.
 
+**Live site:** https://malakaasu.pythonanywhere.com · **User guide:** [`docs/user_guide.md`](docs/user_guide.md)
+
 | Page | What it does | Who can use it |
 |---|---|---|
 | `/auth/setup`, `/auth/login` | Create the owner account on first run; sign in and out | Everyone |
