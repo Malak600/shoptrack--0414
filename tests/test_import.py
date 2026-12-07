@@ -89,3 +89,22 @@ def test_import_page_upload(client):
 def test_staff_cannot_import(staff_client):
     assert staff_client.get("/data/import").status_code == 403
     assert staff_client.get("/data/products.jsonld").status_code == 403
+
+
+def test_customer_column_names_are_accepted(app):
+    """The customer's real file uses 'Product, Price (SAR), Quantity'; it imports without editing."""
+    text = (
+        "Product,Price (SAR),Quantity\n"
+        "Classic Can Koozie - Black,12,40\n"
+        "Insulated Tumbler 20oz,45,14\n"
+        "Gift Box - Large,35,8\n"
+    )
+    result = ImportService.import_csv(text)
+    assert (result.created, result.errors) == (3, [])
+    tumbler = Product.query.filter_by(name="Insulated Tumbler 20oz").one()
+    assert (tumbler.price, tumbler.stock, tumbler.reorder_level) == (45, 14, 5)
+
+
+def test_reorder_level_column_alias(app):
+    ImportService.import_csv("Item,Unit Price,Qty,Reorder Level\nGreeting Card,5,50,10\n")
+    assert Product.query.one().reorder_level == 10
