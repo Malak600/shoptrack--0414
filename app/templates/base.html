@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ShopTrack{% endblock %} · The Koozie Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  {% include "_bg.html" %}
+  <div class="band"></div>
+  {% block chrome %}
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        {% include "_logo.html" %}
+        <span class="brand-name">The Koozie Corner<span class="brand-sub">ShopTrack</span></span>
+      </a>
+      {% if g.user %}
+      {% set here = request.endpoint or '' %}
+      <nav class="nav" aria-label="Main">
+        {% if g.user.is_owner %}
+        <a href="{{ url_for('dashboard.index') }}" class="{{ 'active' if here.startswith('dashboard') }}">Dashboard</a>
+        {% endif %}
+        <a href="{{ url_for('sales.index') }}" class="{{ 'active' if here.startswith('sales') }}">Sales</a>
+        <a href="{{ url_for('products.index') }}" class="{{ 'active' if here.startswith('products') }}">Products</a>
+        {% if g.user.is_owner %}
+        <a href="{{ url_for('data.import_products') }}" class="{{ 'active' if here.startswith('data') }}">Import</a>
+        {% endif %}
+      </nav>
+      <div class="who">
+        <span><strong>{{ g.user.username }}</strong> · {{ 'Owner' if g.user.is_owner else 'Staff' }}</span>
+        <a href="{{ url_for('auth.logout') }}">Sign out</a>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="msg msg-{{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  {% endblock %}
+</body>
+</html>

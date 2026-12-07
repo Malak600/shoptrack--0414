@@ -1,103 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ShopTrack - Dashboard</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
-<body class="bg-light">
-    <div class="container mt-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h1 class="h3 mb-0">Dashboard</h1>
-            <div>
-                <a href="{{ url_for('products.index') }}" class="btn btn-outline-secondary btn-sm">Products</a>
-                <a href="{{ url_for('sales.index') }}" class="btn btn-outline-secondary btn-sm">Sales</a>
-                <a href="{{ url_for('auth.logout') }}" class="btn btn-link btn-sm">Sign out</a>
-            </div>
-        </div>
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="lead">How the shop did this week, and what to reorder.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('sales.index') }}">Record a sale</a>
+  </div>
+</div>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% for category, message in messages %}
-            <div class="alert alert-{{ category }}">{{ message }}</div>
-          {% endfor %}
-        {% endwith %}
+<div class="grid grid-2">
+  <section class="panel">
+    <p class="total-label">Sales in the last 7 days</p>
+    <p class="total">{{ "%.2f"|format(weekly_total) }}<small>SAR</small></p>
+  </section>
 
-        <div class="row g-3">
-            <div class="col-md-4">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <div class="text-muted small">Sales in the last 7 days</div>
-                        <div class="display-6">{{ "%.2f"|format(weekly_total) }}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h2 class="h6">Low-stock alerts</h2>
-                        {% if low_stock %}
-                        <ul class="list-group list-group-flush">
-                            {% for p in low_stock %}
-                            <li class="list-group-item d-flex justify-content-between px-0">
-                                <span>{{ p.name }}</span>
-                                <span class="badge bg-warning text-dark">{{ p.stock }} left (reorder at {{ p.reorder_level }})</span>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                        {% else %}
-                        <p class="text-muted mb-0">No products need reordering.</p>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
+  <section class="panel reorder">
+    <h2>Reorder now</h2>
+    {% if low_stock %}
+    <ul class="reorder-list">
+      {% for p in low_stock %}
+      <li><span>{{ p.name }}</span><span class="left">{{ p.stock }} left · reorder at {{ p.reorder_level }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No products need reordering.</p>
+    {% endif %}
+  </section>
+</div>
 
-        <div class="row g-3 mt-1">
-            <div class="col-md-8">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h2 class="h6">Daily sales</h2>
-                        {% if has_sales %}
-                        <img src="{{ url_for('dashboard.chart') }}" alt="Bar chart of sales for the last 7 days" class="img-fluid">
-                        {% else %}
-                        <p class="text-muted mb-0">No sales recorded this week yet.</p>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h2 class="h6">Top 5 products this week</h2>
-                        {% if best_sellers %}
-                        <ol class="mb-0">
-                            {% for name, qty in best_sellers %}
-                            <li>{{ name }} — {{ qty }} sold</li>
-                            {% endfor %}
-                        </ol>
-                        {% else %}
-                        <p class="text-muted mb-0">No sales yet.</p>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="grid grid-wide" style="margin-top:16px">
+  <section class="panel">
+    <h2>Daily sales</h2>
+    {% if has_sales %}
+    <img class="chart" src="{{ url_for('dashboard.chart') }}" alt="Bar chart of sales in SAR for each of the last 7 days">
+    {% else %}
+    <p class="empty">No sales recorded this week yet.</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Top 5 products this week</h2>
+    {% if best_sellers %}
+    <ol class="top-list">
+      {% for name, qty in best_sellers %}
+      <li>{{ name }} <span class="hint" style="display:inline">· {{ qty }} sold</span></li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty">No sales yet.</p>
+    {% endif %}
+  </section>
+</div>
 
-        <div class="card shadow-sm mt-3 mb-4">
-            <div class="card-body">
-                <h2 class="h6">Staff accounts</h2>
-                <p class="text-muted small mb-2">Staff can record sales and register stock-in. Only the owner can change products and see this dashboard.</p>
-                {% if staff %}
-                <p class="mb-2">{% for u in staff %}<span class="badge bg-secondary me-1">{{ u.username }}</span>{% endfor %}</p>
-                {% endif %}
-                <form action="{{ url_for('auth.add_staff') }}" method="POST" class="row g-2">
-                    <div class="col-sm-5"><input name="username" class="form-control form-control-sm" placeholder="Username" required></div>
-                    <div class="col-sm-5"><input name="password" type="password" minlength="6" class="form-control form-control-sm" placeholder="Password (6+ characters)" required></div>
-                    <div class="col-sm-2"><button class="btn btn-primary btn-sm w-100">Add staff</button></div>
-                </form>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
+<section class="panel" style="margin-top:16px">
+  <h2>Staff accounts</h2>
+  <p class="lead" style="margin:0 0 12px">Staff can record sales and add stock. Only the owner can change products and see this dashboard.</p>
+  {% if staff %}
+  <div class="chips">{% for u in staff %}<span class="chip">{{ u.username }}</span>{% endfor %}</div>
+  {% endif %}
+  <form action="{{ url_for('auth.add_staff') }}" method="POST" class="row">
+    <div><label for="staff-username">Username</label><input id="staff-username" name="username" required></div>
+    <div><label for="staff-password">Password <span class="hint" style="display:inline">6+ characters</span></label><input id="staff-password" name="password" type="password" minlength="6" required></div>
+    <div style="flex:0 0 auto;align-self:end"><button class="btn btn-quiet">Add staff</button></div>
+  </form>
+</section>
+{% endblock %}

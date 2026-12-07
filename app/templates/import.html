@@ -1,56 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ShopTrack - Import products</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
-<body class="bg-light">
-    <div class="container mt-4" style="max-width: 48rem">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h1 class="h3 mb-0">Import products from CSV</h1>
-            <a href="{{ url_for('products.index') }}" class="btn btn-outline-secondary btn-sm">Products</a>
-        </div>
+{% extends "base.html" %}
+{% block title %}Import products{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Import products from Excel</h1>
+    <p class="lead">Bring in the whole product list at once. Products that already exist are updated, not doubled.</p>
+  </div>
+</div>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% for category, message in messages %}
-            <div class="alert alert-{{ category }}">{{ message }}</div>
-          {% endfor %}
-        {% endwith %}
-
-        <div class="card shadow-sm mb-3">
-            <div class="card-body">
-                <p class="mb-2">The file needs a product name, a price and a stock quantity, and optionally a reorder level (default 5).
-                   Common column names work: <code>name</code> or <code>Product</code>, <code>price</code> or <code>Price (SAR)</code>, <code>stock</code> or <code>Quantity</code>, <code>reorder_level</code>.
-                   In Excel, save the sheet with <em>Save as &gt; CSV UTF-8</em>.</p>
-                <pre class="bg-light border rounded p-2 small mb-3">Product,Price (SAR),Quantity
+<div class="grid grid-form">
+  <section class="panel">
+    <h2>How</h2>
+    <ol class="steps">
+      <li>Keep one row per product, with a name, a price and a quantity. A reorder level is optional (default 5).</li>
+      <li>In Excel choose <strong>File › Save as › CSV UTF-8</strong>.</li>
+      <li>Choose the file here and press <strong>Import</strong>.</li>
+    </ol>
+    <pre class="sample">Product,Price (SAR),Quantity
 Classic Can Koozie - Black,12,40
 Insulated Tumbler 20oz,45,14</pre>
-                <form method="POST" enctype="multipart/form-data" class="d-flex gap-2">
-                    <input type="file" name="file" accept=".csv,text/csv" class="form-control" required>
-                    <button class="btn btn-primary">Import</button>
-                </form>
-            </div>
-        </div>
+    <p class="hint" style="margin:0">Column names like <code>name</code>, <code>price</code>, <code>stock</code>, <code>reorder_level</code> work too.</p>
+  </section>
 
-        {% if result and result.errors %}
-        <div class="card shadow-sm mb-3">
-            <div class="card-body">
-                <h2 class="h6">Rejected rows (nothing from these rows was saved)</h2>
-                <table class="table table-sm mb-0">
-                    <thead><tr><th>Line</th><th>Reason</th></tr></thead>
-                    <tbody>
-                    {% for line, reason in result.errors %}
-                        <tr><td>{{ line }}</td><td>{{ reason }}</td></tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        {% endif %}
+  <div class="stack">
+    <form method="POST" enctype="multipart/form-data" class="panel">
+      <h2>Upload</h2>
+      <div class="field">
+        <label for="file">CSV file</label>
+        <input type="file" id="file" name="file" accept=".csv,text/csv" required>
+      </div>
+      <div class="field"><button class="btn">Import</button></div>
+    </form>
 
-        <p><a href="{{ url_for('data.export_products_jsonld') }}">Download all products as JSON-LD</a></p>
-    </div>
-</body>
-</html>
+    {% if result and result.errors %}
+    <section class="panel">
+      <h2>Rejected rows</h2>
+      <p class="lead" style="margin:0 0 8px">Nothing from these rows was saved. Fix them in Excel and import the file again.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line</th><th>Reason</th></tr></thead>
+          <tbody>
+          {% for line, reason in result.errors %}
+            <tr><td class="num" style="text-align:left">{{ line }}</td><td>{{ reason }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    <p><a href="{{ url_for('data.export_products_jsonld') }}">Download all products as JSON-LD</a></p>
+  </div>
+</div>
+{% endblock %}

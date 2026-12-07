@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block bodyclass %}is-auth{% endblock %}
+{% block chrome %}
+<div class="auth">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="{{ url_for('static', filename='logo.svg') }}" width="96" height="96" alt="The Koozie Corner logo">
+      <span class="brand-name auth-name">The Koozie Corner<span class="brand-sub">ShopTrack · stock and sales</span></span>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="msg msg-{{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block auth %}{% endblock %}
+  </div>
+</div>
+{% endblock %}
