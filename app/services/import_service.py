@@ -1,6 +1,7 @@
 """Import products from a CSV file (with SHACL validation) and export them as JSON-LD (story S7)."""
 import csv
 import io
+import re
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from typing import Iterator
@@ -17,6 +18,22 @@ SHOP = Namespace("https://shoptrack.example/vocab#")
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
 REQUIRED_COLUMNS = {"name", "price", "stock"}
+
+# Other column names people use in their own spreadsheets (found in the customer's real file),
+# mapped to ShopTrack's names. Matching ignores case, spaces, underscores and a unit in brackets.
+COLUMN_ALIASES = {
+    "name": "name", "product": "name", "productname": "name", "item": "name", "itemname": "name",
+    "price": "price", "unitprice": "price", "sellingprice": "price",
+    "stock": "stock", "quantity": "stock", "qty": "stock", "instock": "stock",
+    "reorderlevel": "reorder_level", "reorder": "reorder_level", "minstock": "reorder_level",
+}
+
+
+def normalize_column(header: str) -> str:
+    """'Price (SAR)' -> 'price', 'Quantity' -> 'stock', 'Reorder Level' -> 'reorder_level'."""
+    key = re.sub(r"\(.*?\)", "", header or "").lower()
+    key = re.sub(r"[\s_\-]+", "", key)
+    return COLUMN_ALIASES.get(key, key)
 
 # SHACL shape: the rules every imported product must follow.
 PRODUCT_SHAPE = """
@@ -82,12 +99,15 @@ def _typed(value: str, datatype: URIRef) -> Literal:
 def iter_rows(text: str) -> Iterator[tuple[int, dict]]:
     """Generator: yield (line number, row) one at a time, so large files are not held twice in memory."""
     reader = csv.DictReader(io.StringIO(text))
-    columns = {c.strip().lower() for c in (reader.fieldnames or [])}
+    columns = {normalize_column(c) for c in (reader.fieldnames or [])}
     missing = REQUIRED_COLUMNS - columns
     if missing:
-        raise ImportFileError(f"Missing column(s): {', '.join(sorted(missing))}")
+        raise ImportFileError(
+            f"Missing column(s): {', '.join(sorted(missing))}. "
+            "Use columns like name/product, price and stock/quantity."
+        )
     for row in reader:
-        clean = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+        clean = {normalize_column(k): (v or "").strip() for k, v in row.items() if k is not None}
         if any(clean.values()):  # skip blank lines
             yield reader.line_num, clean
 
