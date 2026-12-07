@@ -145,7 +145,7 @@ Each user story in the proposal has one planned test case. All eight are automat
 1. ~~Sales CSV export has no automated test.~~ **Closed on 7 Dec 2026:** `test_sales_export.py` now covers the export and the invalid-sale message.
 2. Error branches of the import page (no file, non-UTF-8 file) are only checked through the service, not through the page.
 3. **Found with the customer's data (7 Dec 2026):** the owner's real product file (30 products) uses the headers `Product, Price (SAR), Quantity`, which the first import rejected with "Missing column(s)". The import now recognises common header names; the owner's file imports all 30 products without editing, and two tests cover this.
-4. **Acceptance with the customer is still to come:** the trial with Hiyam Yassin over a video call on the live site (`shoptrack.pythonanywhere.com`) is planned before 10 December 2026. Her feedback will be added to this report.
+4. **Acceptance with the customer is still to come:** the trial with Hiyam Yassin over a video call on the live site (`malakaasu.pythonanywhere.com`) is planned before 10 December 2026. Her feedback will be added to this report.
 
 ## 8. Conclusion
 

@@ -2,7 +2,7 @@
 
 ShopTrack keeps the shop's products, stock and sales in one place. It works in any browser, on a phone, tablet or laptop.
 
-**Address:** https://shoptrack.pythonanywhere.com
+**Address:** https://malakaasu.pythonanywhere.com
 
 There are two kinds of account:
 
@@ -15,7 +15,7 @@ There are two kinds of account:
 
 ## 1. Sign in
 
-1. Open https://shoptrack.pythonanywhere.com
+1. Open https://malakaasu.pythonanywhere.com
 2. Type your **username** and **password** and press **Sign in**.
 3. The owner lands on the **Dashboard**; staff land on **Sales**.
 
