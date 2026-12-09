@@ -152,7 +152,7 @@ A step-by-step guide for the shop is in [`docs/user_guide.md`](docs/user_guide.m
 | 2026-11-14 | Product and stock module with database and tests | ✅ Done (17 Nov) |
 | 2026-11-28 | Sales recording and CSV import with validation | ✅ Done (20 Nov) |
 | 2026-12-12 | Dashboard with charts and alerts; test report | ✅ Done (dashboard 17 Nov, test report 27 Nov) |
-| 2026-12-10 | Release v1.0, online trial with the shop owner, final submission | Pending |
+| 2026-12-10 | Release v1.0, online trial with the shop owner, final submission | ✅ Done (Submitted in 09 Nov 2026|
 
 ## How we work
 
